@@ -1,0 +1,22 @@
+name: ER 2 command contract
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    env:
+      MUJOCO_GL: egl
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python tools/prepare.py
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: ER2_PYTHON=python ./preflight.sh --junitxml=er2-preflight.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: er2-command-contract
+          path: er2-preflight.xml

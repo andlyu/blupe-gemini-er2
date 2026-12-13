@@ -1,0 +1,60 @@
+# Gemini Robotics ER 2 verification
+
+## Scope
+
+The researcher chose Gemini Robotics ER 2. The selected baseline is the Google
+Gemini Developer API standard preview `gemini-robotics-er-2-preview`, with
+`LOW` thinking and the non-streaming `generateContent` endpoint.
+`--thinking HIGH` is available and changes the recorded configuration.
+The proposed representative task is moving a block into a box. Final
+acceptance depends on the deployed station, selected arms, and observed outcome.
+
+## Provider verification
+
+On December 12, 2026, Google's model resource returned
+`models/gemini-robotics-er-2-preview`, resource version `2-preview`, and
+`generateContent` capability. The adapter sent a synthetic PNG and the real
+three-function declaration. The first response called `give_up` and the
+second called `done` after replaying the original signed turn and sending an
+inert result. Both turns included thought signatures and returned
+`modelVersion=gemini-robotics-er-2-preview`. Google returned a preview model ID
+with no immutable build identifier. Andrew's confirmed name was retained only
+in local test context. This probe sent no email, camera footage, or commands.
+
+## Offline release gate
+
+Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate
+and retains a JUnit report. The Docker release build runs the same tests
+before it can produce an image. The local command passed 109 tests in 8.99 seconds of pytest runtime.
+
+- Shared BluPe source at
+  [5d8e056c47ea](https://github.com/andlyu/blupe-remote-bots/commit/5d8e056c47ea837a78dd8b9f6e05f08847b48e18).
+- Canonical trajectory validator at
+  [a358d7e40189](https://github.com/andlyu/blupe-playground-robot-controller/commit/a358d7e4018919e46f4e23678e05dd07adefb102),
+  file blob `389132db24af4a731077fdb1867574338c1a7357`. The deployed
+  controller revision still needs comparison for station acceptance.
+- Runtime used for the local checks was Python 3.14.7, MuJoCo 3.12.0, NumPy
+  2.5.2, SciPy 1.18.1, Uvicorn 0.52.4, Pillow 12.1.1, and pytest 9.1.1.
+- The tests send no network requests. Model responses and measured state are
+  fixtures. The actual ER 2 response parser and shared IK, controller dispatch,
+  and HTTP serialization feed the canonical controller parser at the transport
+  spy. Static station profiles supply the configured Cartesian limits.
+
+| Surface | Covered path |
+| --- | --- |
+| State and cameras | Settled measured joint degrees and normalized grippers. The model receives camera bytes and state from fresh observation turns. Unsettled state fails before transport. |
+| Cartesian `move_to` | Both arms on both saved station profiles. Position targets are in metres in each arm's base frame. Yaw, pitch and roll are in radians relative to the start attitude. The station tool schema publishes per-axis bounds. Shared IK emits bimanual joint-degree waypoints at 10 Hz and preserves the uninstructed arm and both grippers. Each configured low/high axis endpoint reaches the canonical serializer or yields a local IK/pacing/limit rejection from the fixture pose. The next representable value outside each bound is rejected without dispatch. |
+| Gripper `move_to` | Both arms on both profiles. Exact endpoints 0 and 1, interior values, and the measured fractional close start 0.9992793312193716. The first, interior, and last packets retain finite values, exact target, cadence and IDs. Idle joints and the other gripper retain measured values. |
+| Validation | Tiny negative and above-one targets, NaN, infinity, malformed values, stale dispatch, lease mismatch, waypoint budget, and a generated negative residual. The locally rejected cases submit zero packets. |
+| Timeout and Stop | Simulated lost acknowledgement after dispatch issues one POST. Measured settling timeout ends the run. The stopped policy performs no inference or dispatch. |
+| `done` and `give_up` | Signed tool-call history and matching function responses survive another request. Terminal tools produce no actuator packet. |
+| Preview | Shared HTML and session configuration advertise the chosen approach and exact endpoint. The preview rejects launch at the server. |
+
+Regression fixture for a generated close command uses the reported residual
+`-1.1102230246251565e-16` and measured start `0.9992793312193716`. The
+malformed packet is rejected with its waypoint and value. The unchanged
+endpoint-safe interpolation produces a serialized final close of exactly zero.
+
+The offline suite does not exercise the live workspace or predictive-contact
+service, calibrated camera alignment or known-station readiness. These remain
+part of the physical acceptance.
