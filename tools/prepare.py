@@ -13,7 +13,7 @@ RUNNER_REV = "5d8e056c47ea837a78dd8b9f6e05f08847b48e18"
 CONTROL_REV = "a358d7e4018919e46f4e23678e05dd07adefb102"
 RUNNER_URL = "https://github.com/andlyu/blupe-remote-bots.git"
 CONTROL_URL = "https://github.com/andlyu/blupe-playground-robot-controller.git"
-RUNNER_ROOT = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}-v2"
+RUNNER_ROOT = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}-v3"
 CONTROL_PATH = "src/blupe_controller/runtime/YAM_control/joint_trajectory.py"
 RUNNER_FILES = (
     "config", "models", "src", "static", "playground.py", "local_playground.py",
@@ -78,6 +78,23 @@ def prepare(runner, controller):
         if (version) lines.push('Provider-reported model: ' + version);
       } else if (actual === 'claude-fable-5-2' || requested === 'claude-fable-5-2') {""")
         replace_once(ui, "const providerNames = {codex:", "const providerNames = {gemini_er2:'Google Gemini Developer API',codex:")
+        replace_once(ui, "  $('liveConversationMessages').before(sampleButton);",
+                     "  $('er2ExampleActions').append(sampleButton);")
+        replace_once(ui, "  sampleTitle.textContent = 'Sample conversation';",
+                     "  sampleTitle.textContent = 'Gemini Robotics ER 2 example';")
+        replace_once(ui, "  sampleNote.textContent = 'Illustrative example only. This does not start a robot run.';",
+                     "  sampleNote.textContent = 'Illustrative walkthrough. It does not start a robot run.';")
+        replace_once(ui, "  sampleButton.textContent = 'View sample conversation';",
+                     "  sampleButton.textContent = 'View block-to-box walkthrough';")
+        shared = ui.read_text()
+        start = shared.index("    const turns = [\n", shared.index("  function showSampleConversation()"))
+        end = shared.index("    sampleList.scrollTop", start)
+        ui.write_text(shared[:start] +
+                      "    renderConversation(window.yamApplication.sampleConversation(), 'sampleConversationMessages');\n"
+                      + shared[end:])
+        replace_once(ui,
+                     "      heading.append(speakerLabel, timestamp);",
+                     "      heading.append(speakerLabel);\n      if (event.timestamp != null) heading.append(timestamp);")
         replace_once(root / "static/meeting.js", "hostedWorksLink.href = '/hosted_works/';",
                      "hostedWorksLink.href = 'https://playground.blupe.io/hosted_works/';")
         policy = root / "src/remote_yam/robocurve_policy.py"

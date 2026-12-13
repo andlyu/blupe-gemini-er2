@@ -335,6 +335,7 @@ def test_preview_ui_and_frozen_configuration():
     status, page = asgi_request(app, "GET", "/")
     assert status["status"] == 200 and b"Gemini Robotics ER 2" in page
     assert b'id="email" required' in page
+    assert b'<summary>Task examples</summary>' in page and b'id="er2ExampleActions"' in page
     status, data = asgi_request(app, "POST", "/api/session")
     session = json.loads(data)
     assert session["read_only"] is True

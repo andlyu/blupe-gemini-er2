@@ -44,6 +44,12 @@ runner can also read a server-side key from `GEMINI_API_KEY` or a local
 The queue receives the confirmed name and email. Google receives the task,
 camera images, measured state and tool exchanges.
 
+Open **Task examples** below the task box for **Block into box** and **Lift
+and set down**. Select either to fill the editable prompt. **View block-to-box
+walkthrough** shows an illustrative sequence of Gemini decisions and settled
+robot feedback. Submit a prompt with the regular Run flow when the station
+and scene are ready.
+
 The shared UI supplies queue admission, live camera viewing, Stop, and run
 history and replay. Station motion remains subject to the lease, settled
 encoder and camera readiness checks, IK, joint and workspace limits, and the

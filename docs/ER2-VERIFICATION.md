@@ -53,6 +53,20 @@ The BluPe queue reported YAM-1 connected with no active or queued runs.
 The station returned `mode=DISABLED`, `queue_ready=false`, `homed=false`
 and `settled=false`. The website displayed “Waiting for operator readiness.”
 
+### Task examples
+
+On December 13, 2026, a fresh Chromium preview verified that both presets fill
+the main and compact task inputs, and that preset buttons disable while a run
+is active. The eight-turn Gemini block-to-box walkthrough opened from the task
+form and from `?preview=conversation`. Interacting with the examples sent no
+run or steering request. The offline gate passed all 109 cases.
+
+A separate public check returned live mode and `needs_key: true`. YAM-1 was
+connected and settled, with `mode=STOPPED`, `queue_ready=false` and
+`homed=false`. The Gemini Robotics ER 2 replay filter returned zero runs.
+The walkthrough illustrates an example. Physical task acceptance and a
+matching replay are pending.
+
 ## Offline release gate
 
 Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate

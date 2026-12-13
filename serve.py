@@ -57,6 +57,10 @@ class ER2Playground(LocalPlayground):
         return (super().page()
                 .replace(b"<title>BluPe \xc2\xb7 Run a policy</title>", f"<title>BluPe · {METHOD}</title>".encode())
                 .replace(b"<!-- application-head -->", b'<script src="/er2.js" defer></script>')
+                .replace(b'<div class="mainChatSteering">',
+                         b'<details><summary>Task examples</summary>'
+                         b'<div id="er2ExampleActions" class="runDataChatStarters"></div></details>'
+                         b'<div class="mainChatSteering">')
                 .replace(b'Email (optional)</label><input id="email"', b'Email</label><input id="email" required')
                 .replace(b'autocomplete="nickname"', b'autocomplete="name"')
                 .replace(b'Astra notes', b'Model notes')
