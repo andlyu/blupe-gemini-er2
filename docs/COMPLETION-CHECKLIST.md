@@ -487,6 +487,8 @@ before any completion claim.
 - Model verification and run provenance (current availability/capability and
   compatibility checks, official sources/check date, run references, requested
   versus actually resolved identifiers, unresolved aliases and website evidence): [Google orchestration documentation](https://ai.google.dev/gemini-api/docs/generate-content/robotics-orchestration), reviewed December 12, 2026. Google live probe confirmed standard ER 2 and signed function-call round trip. [Provider and offline evidence](ER2-VERIFICATION.md).
+  Google also returned `gemini-robotics-er-2-preview` on the stopped
+  Robo-house physical run. [Matched run evidence](ER2-VERIFICATION.md#robo-house-model-provenance-and-joint-stop).
 - Final verification (reviewer/date, tested website URL and deployed revision,
   physical run reference): Codex verified the public example release and run
   setup on December 13, 2026, and opened the Robo-house site with the correct
@@ -536,9 +538,15 @@ before any completion claim.
   user invocation/selecting instruction and harness contract version/scope,
   review decision/rationale if required; redact private email from public evidence):
 - Physical execution (date, method/configuration, YAM station/arm IDs, run ID):
+  Robo-house run `ep_fae5b6e408444efd` on December 13, 2026 used Gemini
+  Robotics ER 2. Its left arm timed out settling, and the robot stopped. The
+  task result and start timing remain unverified.
 - Live physical arm footage (website location and evidence link):
 - Just-completed replay URL / matching run reference / immediate availability
-  and observed playback/seeking result:
+  and observed playback/seeking result): The retained
+  [Robo-house replay](https://gemini-er2-robohouse.54.209.185.15.sslip.io/?run=ep_fae5b6e408444efd)
+  played through 15.2 seconds and supported seeking. Immediate availability
+  and correct model attribution in the recording catalog remain unverified.
 - Previous-run browser URL / selected prior run reference / replay link and
   observed playback/seeking result): The [public run library](https://gemini-er2.54.209.185.15.sslip.io/#past-runs)
   played prior YAM-1 Dream-1 Beta recording `ep_946d5e25b0214550`.
@@ -562,8 +570,8 @@ before any completion claim.
   / `B_home`, queue/GPU overlap `O_run`, excluded union, adjusted calculations and
   exception outcome if applicable (otherwise "none"):
 - Timed screen recording / matching physical run evidence and clock correlation:
-- Remaining gaps: The physical ER 2 block-into-box run, model and runner
-  attribution, motion timing, and matching replay still need verification.
+- Remaining gaps: The representative physical ER 2 task outcome, complete
+  runner and replay model attribution, and motion timing still need verification.
   YAM-1 was connected and settled with the station stopped and queue admission
   paused at its check. Robo-house was connected with auto-queue enabled and
   hardware awaiting initialization.

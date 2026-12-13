@@ -112,6 +112,29 @@ dialog with the key field hidden and verified the API link. Public verification
 queued no physical run. A separate visitor-key browser regression confirmed
 the missing-key prompt still appears after repeated status polls.
 
+### Robo-house model provenance and joint stop
+
+On December 13, 2026, Google returned
+`modelVersion=gemini-robotics-er-2-preview` for the first model response in
+Robo-house episode `ep_fae5b6e408444efd`. The journal matched the episode and
+the deployed runner image revision `25b2d61`. It contained seven model
+responses and seven gateway-accepted motion packets.
+
+The gateway reported all 14 waypoint progress events for the last packet,
+through step 193. At 15:35:24.800 UTC the controller reported a three-second
+settle timeout for the second joint on the left arm. The measured position
+was 1.725223 rad, the target 1.867220 rad, the residual 0.141996 rad, and the
+allowed residual 0.100 rad. The runner's Stop was acknowledged at 15:35:24.897 UTC.
+The cause of the tracking error remains unverified. An offline check fed the
+exact gateway result to both timeout-handling branches and confirmed that
+each aborts with zero new dispatches.
+
+The [matching replay](https://gemini-er2-robohouse.54.209.185.15.sslip.io/?run=ep_fae5b6e408444efd)
+played and accepted seeking in the website player. Its catalog entry displays
+“Model not recorded” and a generic stopped result. The model ID and precise
+stop reason above come from the matched run journal. Task success, physical
+start timing and replay model attribution remain open.
+
 ## Offline release gate
 
 Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate
