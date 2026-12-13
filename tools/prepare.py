@@ -13,6 +13,7 @@ RUNNER_REV = "5d8e056c47ea837a78dd8b9f6e05f08847b48e18"
 CONTROL_REV = "a358d7e4018919e46f4e23678e05dd07adefb102"
 RUNNER_URL = "https://github.com/andlyu/blupe-remote-bots.git"
 CONTROL_URL = "https://github.com/andlyu/blupe-playground-robot-controller.git"
+RUNNER_ROOT = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}-v2"
 CONTROL_PATH = "src/blupe_controller/runtime/YAM_control/joint_trajectory.py"
 RUNNER_FILES = (
     "config", "models", "src", "static", "playground.py", "local_playground.py",
@@ -66,17 +67,34 @@ def prepare(runner, controller):
         if count != 1:
             raise RuntimeError("Review shared operator contact redaction.")
         ui.write_text(safe)
+        replace_once(ui, "      if (actual === 'claude-fable-5-2' || requested === 'claude-fable-5-2') {",
+                     """      if (own.provider === 'gemini_er2' || live.model_name === 'Gemini Robotics ER 2') {
+        lines.push('Model: Gemini Robotics ER 2');
+        const policy = own.underlying_models?.policy;
+        if (policy?.requested_id || actual?.startsWith('gemini-robotics-'))
+          lines.push('Requested Google model: ' + (policy?.requested_id || actual));
+        const version = policy?.resolved_id || (live.events || [])
+          .find(event => event.kind === 'model_version')?.details?.resolved_model;
+        if (version) lines.push('Provider-reported model: ' + version);
+      } else if (actual === 'claude-fable-5-2' || requested === 'claude-fable-5-2') {""")
+        replace_once(ui, "const providerNames = {codex:", "const providerNames = {gemini_er2:'Google Gemini Developer API',codex:")
+        replace_once(root / "static/meeting.js", "hostedWorksLink.href = '/hosted_works/';",
+                     "hostedWorksLink.href = 'https://playground.blupe.io/hosted_works/';")
+        policy = root / "src/remote_yam/robocurve_policy.py"
+        replace_once(policy, "message = 'Astra gave up: '", "message = 'Model gave up: '")
+        replace_once(policy, "message = 'Astra reported done: '", "message = 'Model reported done: '")
         canonical = pinned_git(controller, CONTROL_URL, CONTROL_REV, stage / "controller-git",
                                "show", f"{CONTROL_REV}:{CONTROL_PATH}")
         (root / "canonical_trajectory.py").write_bytes(canonical)
         (root / ".pins").write_text(f"{RUNNER_REV}\n{CONTROL_REV}\n")
         # This cache is generated and ignored. Refuse to replace a directory a
         # running process may be using. Changes to pins create a new cache key.
-        destination = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}"
+        destination = RUNNER_ROOT
         if not destination.exists():
             root.rename(destination)
         else:
-            for file in ("playground.py", "static/hosted.js", "src/remote_yam/session.py",
+            for file in ("playground.py", "static/hosted.js", "static/meeting.js", "src/remote_yam/session.py",
+                         "src/remote_yam/robocurve_policy.py",
                          "canonical_trajectory.py", ".pins"):
                 if (destination / file).read_bytes() != (root / file).read_bytes():
                     raise RuntimeError(f"Generated cache differs at {file}. Stop the runner and remove {destination}.")

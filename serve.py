@@ -8,10 +8,9 @@ from pathlib import Path
 import re
 import sys
 
-from tools.prepare import CACHE, CONTROL_REV, RUNNER_REV
+from tools.prepare import RUNNER_ROOT as RUNNER
 
 ROOT = Path(__file__).resolve().parent
-RUNNER = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}"
 if not (RUNNER / ".pins").is_file():
     raise SystemExit("Run python tools/prepare.py to install the pinned BluPe sources.")
 sys.path[:0] = [str(RUNNER), str(RUNNER / "src")]
@@ -60,6 +59,9 @@ class ER2Playground(LocalPlayground):
                 .replace(b"<!-- application-head -->", b'<script src="/er2.js" defer></script>')
                 .replace(b'Email (optional)</label><input id="email"', b'Email</label><input id="email" required')
                 .replace(b'autocomplete="nickname"', b'autocomplete="name"')
+                .replace(b'Astra notes', b'Model notes')
+                .replace('Astra’s next note'.encode(), b'The next model note')
+                .replace('Astra’s replies'.encode(), b'Model replies')
                 .replace(b'Your name, task, and readable Astra conversation will be visible to everyone watching.',
                          b'Your name and task will be visible to visitors.')
                 .replace(b"This project is super new. We'd love to follow up about your experience.",

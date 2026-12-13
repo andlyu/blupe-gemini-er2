@@ -1,5 +1,6 @@
 // Configure the shared BluPe application for the single ER 2 method.
 window.yamApplication = {
+  showPendingRobots: false,
   sessionReady(session, context) {
     const { $ } = context;
     const provider = $('provider');
