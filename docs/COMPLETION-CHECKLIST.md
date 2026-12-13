@@ -161,13 +161,13 @@ below; underlying model/checkpoint selections remain separate metadata.
 
 ## Completion requirements
 
-- [ ] A usable website exists, with an associated repository containing the
+- [x] A usable website exists, with an associated repository containing the
   website's source code. Record both links and the deployed source revision.
 - [ ] Everything in the playground demo is public by default, including the
   website, source repository, runs/results, live demos, recordings, replays/history,
   simulation outputs and supporting evidence. Any nonpublic exception reflects
   an explicit user instruction or visibility change, recorded below.
-- [ ] The website clearly names the actual approach/method being run. Use the
+- [x] The website clearly names the actual approach/method being run. Use the
   executed method's name; Spotter is an example, not a shared hardcoded label.
   The **Model** field identifies the approach being tested, as specified below.
 - [x] The researcher was asked which underlying models/versions to use before
@@ -188,7 +188,7 @@ below; underlying model/checkpoint selections remain separate metadata.
   for that person. Record execution mode (such as `automated test`) and actual
   approach separately from human identity. Genuinely unattended/system activity
   has an explicit system identity; never fabricate a person's name or email.
-- [ ] Every advertised control primitive passes the offline command-contract
+- [x] Every advertised control primitive passes the offline command-contract
   gate through the actual parser/generator/serializer and canonical validator,
   including measured fractional starts, numeric endpoints, invalid-input and
   zero-dispatch failure tests. A required CI/release-preflight result and exact
@@ -493,13 +493,13 @@ before any completion claim.
   items and explicit exceptions):
 - Command-contract evidence (advertised primitives/arms, units/frames/ranges,
   actual packet generator/serializer/validator revisions, required CI/preflight
-  command/result and endpoint/interior/invalid-input/zero-dispatch coverage): [Offline command-contract evidence](ER2-VERIFICATION.md). Station validator revision comparison and physical verification remain open.
+  command/result and endpoint/interior/invalid-input/zero-dispatch coverage): [Offline command-contract evidence](ER2-VERIFICATION.md). All 109 cases passed in [CI](https://github.com/andlyu/blupe-gemini-er2/actions/runs/49075084109) and against the active YAM-1 validator. Physical verification remains open.
 - Failure regressions (sanitized packet/starting state, dispatch classification,
   red-to-green proof, unchanged safety checks and deployed repair revision):
 - Representative task acceptance (capability/task, approach/grasp/lift/transfer/
   release/withdrawal where applicable, fresh verified outcome, exclusions and
   current requirements reopened by later failures or changed control code):
-- Actual approach name / website label evidence: Local ASGI preflight verifies **Gemini Robotics ER 2** and the requested standard preview endpoint. Hosted verification pending.
+- Actual approach name / website label evidence: Local ASGI preflight verifies **Gemini Robotics ER 2** and the requested standard preview endpoint. The [public playground](https://gemini-er2.54.209.185.15.sslip.io/) shows **Gemini Robotics ER 2** in the chooser and activity panel.
 - Model-as-approach evidence (executed approach, website Model value, stored run
   record, queue/email notification and replay/history attribution; separate
   underlying model/checkpoint configuration):
@@ -515,11 +515,11 @@ before any completion claim.
 - GPU-startup UI evidence (startup shown after Run, actual readiness confirmed
   before loading/running, completed stages and matching lifecycle evidence):
 - Failure/stall status and available recovery evidence:
-- Website URL:
-- Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). Hosted revision pending.
+- Website URL: [Public ER 2 playground](https://gemini-er2.54.209.185.15.sslip.io/).
+- Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). Deployed source [`46e0316`](https://github.com/andlyu/blupe-gemini-er2/commit/46e031674f28d2bddd3a6d2ad5e6c0414fe23544).
 - Public-default evidence (logged-out access checks and links for website,
   repository, runs/results, live demos, recordings, replay/history, simulation
-  outputs and supporting demo evidence; explain any artifact type not produced):
+  outputs and supporting demo evidence; explain any artifact type not produced): Public source and [logged-out homepage](https://gemini-er2.54.209.185.15.sslip.io/) verified. A representative physical run, its motion timing and replays are pending.
 - User-directed visibility exceptions (write "none", or affected materials/scope,
   current visibility, explicit user instruction/change, date and reference): None.
 - Physical-test authorization/scope (source path/heading or commit URL, website

@@ -21,6 +21,23 @@ inert result. Both turns included thought signatures and returned
 with no immutable build identifier. Andrew's confirmed name was retained only
 in local test context. This probe sent no email, camera footage, or commands.
 
+## Deployed playground
+
+The [public YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/) is running source
+[`46e0316`](https://github.com/andlyu/blupe-gemini-er2/commit/46e031674f28d2bddd3a6d2ad5e6c0414fe23544).
+Logged-out HTTPS homepage and health returned 200. The robot catalog reported
+YAM-1 connected, the anonymous browser session reported live mode, and the
+browser showed the ER 2 method, three-minute default, and Gemini API key field.
+The [release workflow](https://github.com/andlyu/blupe-gemini-er2/actions/runs/49075084109) passed its offline and image jobs. The loaded image
+label matched the release SHA, and the transferred archive matched SHA-256
+`a9ddb9c4b12817f30672501123779cd5ad1bbd22e334160aa06b5a0b075970fb`.
+
+YAM-1 had disconnected because its existing Session API bridge was stopped.
+On December 12, 2026, the bridge was restored while the recovery guard reported
+idle and the queue was empty. Public status changed to connected with a fresh
+hardware observation. Local status was controller disabled, hardware unopened,
+and automatic queue admission paused. The bridge restore issued no motion.
+
 ## Offline release gate
 
 Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate
@@ -32,7 +49,11 @@ before it can produce an image. The local command passed 109 tests in 8.99 secon
 - Canonical trajectory validator at
   [a358d7e40189](https://github.com/andlyu/blupe-playground-robot-controller/commit/a358d7e4018919e46f4e23678e05dd07adefb102),
   file blob `389132db24af4a731077fdb1867574338c1a7357`. The deployed
-  controller revision still needs comparison for station acceptance.
+  controller is a separate build. YAM-1's active validator blob was
+  `9cfa49e36e540347e7e3fe062e1d6dc8a244cffe`. All 109 cases passed against that
+  exact active module in 9.84 seconds of pytest runtime. The station parser is
+  fixed to six joints per arm. The ER 2 generator retained its 0.1 fraction
+  per waypoint pacing throughout the gripper cases.
 - Runtime used for the local checks was Python 3.14.7, MuJoCo 3.12.0, NumPy
   2.5.2, SciPy 1.18.1, Uvicorn 0.52.4, Pillow 12.1.1, and pytest 9.1.1.
 - The tests send no network requests. Model responses and measured state are

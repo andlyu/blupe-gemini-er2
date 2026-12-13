@@ -1,5 +1,7 @@
 # BluPe Gemini Robotics ER 2
 
+[Open the YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/)
+
 This standalone BluPe playground uses Google's standard
 `gemini-robotics-er-2-preview` model to choose YAM actions from camera images and
 measured robot state. The model proposes one decision at a time. BluPe plans
