@@ -75,6 +75,25 @@ and `homed=false`. The queue was empty and the Gemini Robotics ER 2 replay
 filter returned zero runs. The walkthrough is illustrative. Physical task
 acceptance and a matching replay are pending.
 
+### Robo-house YAM playground
+
+On December 13, 2026, the same [CI-tested example release](https://github.com/andlyu/blupe-gemini-er2/actions/runs/49117519214)
+was deployed at the [Robo-house YAM playground](https://gemini-er2-robohouse.54.209.185.15.sslip.io/),
+with a separate service configured for `--live --station robot-ba8413962083809c`.
+The [Robo-house catalog](https://gemini-er2-robohouse.54.209.185.15.sslip.io/api/robots)
+reported the station connected. The public session reported live mode and
+required a visitor-provided Gemini key for `gemini-robotics-er-2-preview`.
+The browser displayed Robo-house YAM, Gemini Robotics ER 2, Task examples,
+and playing station video. The YAM-1 catalog remained available at its
+existing address.
+
+The Robo-house queue was empty with auto-queue enabled. Station observation
+reported `DISABLED` and `hardware_not_initialized`, and the site displayed
+“Stopped but ready.” The Robo-house ER 2 replay filter returned zero runs.
+Earlier, the 44 Robo-house saved-profile cases passed with
+`./preflight.sh -k robot-ba8413962083809c`. Physical ER 2 execution, task
+outcome, timing and replay remain unverified on Robo-house.
+
 ## Offline release gate
 
 Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate

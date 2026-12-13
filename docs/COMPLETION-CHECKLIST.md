@@ -489,8 +489,10 @@ before any completion claim.
   versus actually resolved identifiers, unresolved aliases and website evidence): [Google orchestration documentation](https://ai.google.dev/gemini-api/docs/generate-content/robotics-orchestration), reviewed December 12, 2026. Google live probe confirmed standard ER 2 and signed function-call round trip. [Provider and offline evidence](ER2-VERIFICATION.md).
 - Final verification (reviewer/date, tested website URL and deployed revision,
   physical run reference): Codex verified the public example release and run
-  setup on December 13, 2026. Physical verification remains pending.
-  [Hosted browser evidence](ER2-VERIFICATION.md#task-examples).
+  setup on December 13, 2026, and opened the Robo-house site with the correct
+  station, model and live video. Physical verification remains pending.
+  [YAM-1 browser evidence](ER2-VERIFICATION.md#task-examples) and
+  [Robo-house browser evidence](ER2-VERIFICATION.md#robo-house-yam-playground).
 - Final checklist review (evidence for every item, replay links/timings, unmet
   items and explicit exceptions):
 - Command-contract evidence (advertised primitives/arms, units/frames/ranges,
@@ -519,7 +521,7 @@ before any completion claim.
 - GPU-startup UI evidence (startup shown after Run, actual readiness confirmed
   before loading/running, completed stages and matching lifecycle evidence):
 - Failure/stall status and available recovery evidence:
-- Website URL: [Public ER 2 playground](https://gemini-er2.54.209.185.15.sslip.io/).
+- Website URLs: [YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/) and [Robo-house YAM playground](https://gemini-er2-robohouse.54.209.185.15.sslip.io/).
 - Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). Deployed source [`c1a4255`](https://github.com/andlyu/blupe-gemini-er2/commit/c1a42557960fcfd0a356d1d52ee062b48d3ba47f).
 - Public-default evidence (logged-out access checks and links for website,
   repository, runs/results, live demos, recordings, replay/history, simulation
@@ -562,5 +564,6 @@ before any completion claim.
 - Remaining gaps: The physical ER 2 block-into-box run, model and runner
   attribution, motion timing, and matching replay still need verification.
   YAM-1 was connected and settled with the station stopped and queue admission
-  paused at the latest check.
+  paused at its check. Robo-house was connected with auto-queue enabled and
+  hardware awaiting initialization.
 
