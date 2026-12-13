@@ -490,7 +490,8 @@ before any completion claim.
 - Final verification (reviewer/date, tested website URL and deployed revision,
   physical run reference): Codex verified the public example release and run
   setup on December 13, 2026, and opened the Robo-house site with the correct
-  station, model and live video. Physical verification remains pending.
+  station, model and live video. The managed-access release passed public
+  browser and session API checks. Physical verification remains pending.
   [YAM-1 browser evidence](ER2-VERIFICATION.md#task-examples) and
   [Robo-house browser evidence](ER2-VERIFICATION.md#robo-house-yam-playground).
 - Final checklist review (evidence for every item, replay links/timings, unmet
@@ -522,7 +523,7 @@ before any completion claim.
   before loading/running, completed stages and matching lifecycle evidence):
 - Failure/stall status and available recovery evidence:
 - Website URLs: [YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/) and [Robo-house YAM playground](https://gemini-er2-robohouse.54.209.185.15.sslip.io/).
-- Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). Deployed source [`c1a4255`](https://github.com/andlyu/blupe-gemini-er2/commit/c1a42557960fcfd0a356d1d52ee062b48d3ba47f).
+- Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). YAM-1 uses [`c1a4255`](https://github.com/andlyu/blupe-gemini-er2/commit/c1a42557960fcfd0a356d1d52ee062b48d3ba47f). Robo-house uses [`25b2d61`](https://github.com/andlyu/blupe-gemini-er2/commit/25b2d6165d4def8fc334dd189c25c145c7ed4f9c).
 - Public-default evidence (logged-out access checks and links for website,
   repository, runs/results, live demos, recordings, replay/history, simulation
   outputs and supporting demo evidence; explain any artifact type not produced): Public source and [logged-out homepage](https://gemini-er2.54.209.185.15.sslip.io/) verified. A representative physical run, its motion timing and replays are pending.

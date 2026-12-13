@@ -94,6 +94,24 @@ Earlier, the 44 Robo-house saved-profile cases passed with
 `./preflight.sh -k robot-ba8413962083809c`. Physical ER 2 execution, task
 outcome, timing and replay remain unverified on Robo-house.
 
+### Managed Gemini access and the run API
+
+The Robo-house site runs
+[`25b2d61`](https://github.com/andlyu/blupe-gemini-er2/commit/25b2d6165d4def8fc334dd189c25c145c7ed4f9c).
+The [release workflow](https://github.com/andlyu/blupe-gemini-er2/actions/runs/49121570196)
+passed all 111 offline cases, including the managed and visitor credential
+paths through session creation and run validation. The hosted runner uses a
+private mounted secret. A synthetic Google function call verified the
+configured `gemini-robotics-er-2-preview` model before deployment.
+
+The [Robo-house run API](API.md) reported `api_key_mode=managed` and
+`needs_key=false` over public HTTPS. In 2.92 seconds the smoke check opened a
+session, read idle status, and confirmed a request missing runner identity was
+rejected before queuing. In 4.24 seconds a fresh browser opened the Run identity
+dialog with the key field hidden and verified the API link. Public verification
+queued no physical run. A separate visitor-key browser regression confirmed
+the missing-key prompt still appears after repeated status polls.
+
 ## Offline release gate
 
 Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate
