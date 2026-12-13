@@ -20,3 +20,22 @@ jobs:
         with:
           name: er2-command-contract
           path: er2-preflight.xml
+  release-image:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: offline-contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the preflight-checked deployment image
+        run: >-
+          docker build --label org.opencontainers.image.revision="$GITHUB_SHA"
+          -t blupe-gemini-er2:"$GITHUB_SHA" .
+      - name: Save the deployment image
+        run: docker save blupe-gemini-er2:"$GITHUB_SHA" | gzip -1 > blupe-gemini-er2.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blupe-gemini-er2-image
+          path: blupe-gemini-er2.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
