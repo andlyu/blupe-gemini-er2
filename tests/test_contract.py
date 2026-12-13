@@ -15,7 +15,7 @@ from remote_yam.controller import RunnerController
 from remote_yam.providers import PolicyComplete
 from remote_yam.robocurve_trajectory import InvalidMove
 from remote_yam.session import MAX_WAYPOINTS_PER_PACKET, SessionAPIError, _trajectory_waypoints
-from serve import ER2SessionAPI, make_app
+from serve import ER2SessionAPI, LocalPlayground, RUN_CREDENTIALS, make_app
 
 ARMS = ("left", "right")
 STATIONS = ("yam-1", "robot-ba8413962083809c")
@@ -345,3 +345,38 @@ def test_preview_ui_and_frozen_configuration():
     status, _ = asgi_request(app, "POST", "/api/run", headers=registered,
                              data={"provider": PROVIDER, "model": METHOD})
     assert status["status"] == 403
+
+
+@pytest.mark.parametrize("managed_key", [None, "synthetic-managed-key"])
+def test_run_api_uses_the_configured_access_mode(monkeypatch, managed_key):
+    launch_credentials = []
+
+    def capture_launch(self, visitor, payload, *, paid):
+        launch_credentials.append(RUN_CREDENTIALS.get())
+        assert payload["api_key"] == ""
+        assert payload["runner_name"] == "Fixture Runner"
+        assert payload["email"] == "fixture@example.invalid"
+        return {"status": "queued"}
+
+    monkeypatch.setattr(LocalPlayground, "launch", capture_launch)
+    app = make_app(origin="http://127.0.0.1:8796", station="yam-1", live=True, gemini_key=managed_key)
+    status, body = asgi_request(app, "POST", "/api/session")
+    session = json.loads(body)
+    config = session["configured_providers"][PROVIDER]
+    assert config["api_key_mode"] == ("managed" if managed_key else "visitor")
+    assert config["needs_key"] is (managed_key is None)
+    assert b"synthetic-managed-key" not in body
+    cookie = next(value for name, value in status["headers"] if name == b"set-cookie").split(b";")[0]
+    registered = [(b"cookie", cookie), (b"x-yam-runner-token", session["csrf"].encode())]
+    payload = {"provider": PROVIDER, "model": METHOD, "prompt": "Fixture task",
+               "runner_name": "Fixture Runner", "email": "fixture@example.invalid"}
+    status, body = asgi_request(app, "POST", "/api/run", data=payload, headers=registered)
+    if managed_key:
+        assert status["status"] == 200 and b"synthetic-managed-key" not in body
+        assert launch_credentials == [(managed_key, "Fixture Runner")]
+    else:
+        assert status["status"] == 400 and not launch_credentials
+        status, _ = asgi_request(app, "POST", "/api/run",
+                                 data={**payload, "api_key": "synthetic-visitor-key"}, headers=registered)
+        assert status["status"] == 200
+        assert launch_credentials == [("synthetic-visitor-key", "Fixture Runner")]

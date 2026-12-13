@@ -1,7 +1,8 @@
 # BluPe Gemini Robotics ER 2
 
 [Open the YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/) ·
-[Open the Robo-house YAM playground](https://gemini-er2-robohouse.54.209.185.15.sslip.io/)
+[Open the Robo-house YAM playground](https://gemini-er2-robohouse.54.209.185.15.sslip.io/) ·
+[Run API](docs/API.md)
 
 This standalone BluPe playground uses Google's standard
 `gemini-robotics-er-2-preview` model to choose YAM actions from camera images and
@@ -39,7 +40,8 @@ revision from Git. Use `--thinking HIGH` to change thinking level for a run.
 Run the preflight first, then start the normal queue-backed playground with
 `--live --station <station-id>`. The station IDs are `yam-1` and
 `robot-ba8413962083809c` (Robo-house YAM). The browser collects editable name
-and email, and accepts a visitor's Gemini Developer API key. The loopback
+and email. The public Robo-house site provides managed Gemini access. Other
+deployments can accept a visitor's Gemini Developer API key. The loopback
 runner can also read a server-side key from `GEMINI_API_KEY` or a local
 `--env-file`. The application clears a visitor's key when the run stops.
 The queue receives the confirmed name and email. Google receives the task,
@@ -64,9 +66,9 @@ Use one replica behind a trusted TLS proxy that preserves the request Host.
 Set `BLUPE_ER2_ORIGIN` to that exact public HTTPS origin and pass the chosen
 station ID with `--live --station <station-id>`. Keep the container port off
 the public network and mount a writable persistent volume for
-`/app/run-data` with permissions for UID 10001. The public deployment uses
-visitor-provided Gemini keys. The existing BluPe recording service supplies
-physical replay and history.
+`/app/run-data` with permissions for UID 10001. For managed access, mount a
+secret file readable by UID 10001 and pass `--managed-key-file <path>`.
+The existing BluPe recording service supplies physical replay and history.
 
 ```sh
 docker build -t blupe-gemini-er2 .

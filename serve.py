@@ -28,6 +28,11 @@ ROBOT_CATALOG = tuple(robot for robot in json.loads((RUNNER / "config/robots.jso
                       if robot.get("hardware") == "yam" and robot.get("joint_counts") == [6, 6])
 
 
+def valid_gemini_key(key):
+    return (isinstance(key, str) and 8 <= len(key) <= 4096
+            and all(33 <= ord(char) <= 126 for char in key))
+
+
 class ER2SessionAPI(HostedSessionAPI):
     retry_idempotent_motion = False
 
@@ -57,6 +62,8 @@ class ER2Playground(LocalPlayground):
         return (super().page()
                 .replace(b"<title>BluPe \xc2\xb7 Run a policy</title>", f"<title>BluPe · {METHOD}</title>".encode())
                 .replace(b"<!-- application-head -->", b'<script src="/er2.js" defer></script>')
+                .replace(b'https://github.com/andlyu/blupe-remote-yam/blob/main/docs/API.md"',
+                         b'https://github.com/andlyu/blupe-gemini-er2/blob/main/docs/API.md"')
                 .replace(b'<div class="mainChatSteering">',
                          b'<details><summary>Task examples</summary>'
                          b'<div id="er2ExampleActions" class="runDataChatStarters"></div></details>'
@@ -84,11 +91,14 @@ class ER2Playground(LocalPlayground):
 
     async def session_extension(self, cookies, visitor):
         metadata, headers = await super().session_extension(cookies, visitor)
+        access = ("managed" if self.gemini_key else "visitor") if self.live else "preview"
+        help_text = (f"Standard preview · {MODEL_ID} · {self.thinking_level.lower()} thinking. "
+                     "The policy checks camera frames and measured robot state before each move.")
+        if access == "managed":
+            help_text = "BluPe provides Gemini access. " + help_text
         return {**metadata, "read_only": not self.live, "configured_providers": {
             PROVIDER: {"label": METHOD, "model": METHOD, "endpoint_model": MODEL_ID,
-                       "needs_key": self.live and not bool(self.gemini_key),
-                       "help": f"Standard preview · {MODEL_ID} · {self.thinking_level.lower()} thinking. "
-                               "The policy checks camera frames and measured robot state before each move.",
+                       "api_key_mode": access, "needs_key": access == "visitor", "help": help_text,
                        "default_run_duration_s": 180},
         }}, headers
 
@@ -108,8 +118,7 @@ class ER2Playground(LocalPlayground):
         if not isinstance(email, str) or len(email) > 254 or not EMAIL.fullmatch(email.strip()):
             raise RequestError(400, "Enter a valid queue email address.")
         key = self.gemini_key or payload.get("api_key")
-        if (not isinstance(key, str) or not 8 <= len(key) <= 4096
-                or any(not 33 <= ord(char) <= 126 for char in key)):
+        if not valid_gemini_key(key):
             raise RequestError(400, "Enter a Gemini Developer API key.")
         if provider_transform is not None:
             raise RequestError(400, "This integration only runs the standard ER 2 policy.")
@@ -154,18 +163,30 @@ def main():
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--public-origin", default=os.getenv("BLUPE_ER2_ORIGIN"))
     parser.add_argument("--thinking", choices=["LOW", "HIGH"], default="LOW")
-    parser.add_argument("--env-file", help="Optional local Gemini API key file")
+    credentials = parser.add_mutually_exclusive_group()
+    credentials.add_argument("--env-file", help="Optional local Gemini API key file")
+    credentials.add_argument("--managed-key-file", type=Path, help="Mounted secret containing the managed Gemini key")
     parser.add_argument("--recording-root", type=Path, help="Loopback runner recording directory")
     args = parser.parse_args()
     origin = (args.public_origin or f"http://127.0.0.1:{args.port}").rstrip("/")
     if not args.public_origin and args.bind != "127.0.0.1":
         parser.error("Non-loopback binding requires an HTTPS public origin")
+    if args.managed_key_file and not args.live:
+        parser.error("--managed-key-file requires live operation")
     try:
-        key = load_api_key(args.env_file) if args.live and args.env_file else None
-        if args.live and not key and origin.startswith("http://127.0.0.1:"):
-            key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        if key and not origin.startswith("http://127.0.0.1:"):
-            parser.error("Public deployments use visitor-provided Gemini keys")
+        if args.managed_key_file:
+            try:
+                key = args.managed_key_file.read_text(encoding="ascii").strip()
+            except (OSError, UnicodeError):
+                parser.error("Unable to read the mounted managed Gemini key file")
+            if not valid_gemini_key(key):
+                parser.error("The managed Gemini key file must contain one valid API key")
+        else:
+            key = load_api_key(args.env_file) if args.live and args.env_file else None
+            if args.live and not key and origin.startswith("http://127.0.0.1:"):
+                key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+            if key and not origin.startswith("http://127.0.0.1:"):
+                parser.error("Use a mounted --managed-key-file for public deployments")
         app = make_app(origin=origin, live=args.live, station=args.station, gemini_key=key,
                        thinking_level=args.thinking, recording_root=args.recording_root)
     except (OSError, ValueError) as exc:

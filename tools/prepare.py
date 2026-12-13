@@ -13,7 +13,7 @@ RUNNER_REV = "5d8e056c47ea837a78dd8b9f6e05f08847b48e18"
 CONTROL_REV = "a358d7e4018919e46f4e23678e05dd07adefb102"
 RUNNER_URL = "https://github.com/andlyu/blupe-remote-bots.git"
 CONTROL_URL = "https://github.com/andlyu/blupe-playground-robot-controller.git"
-RUNNER_ROOT = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}-v3"
+RUNNER_ROOT = CACHE / f"{RUNNER_REV[:12]}-{CONTROL_REV[:12]}-v4"
 CONTROL_PATH = "src/blupe_controller/runtime/YAM_control/joint_trajectory.py"
 RUNNER_FILES = (
     "config", "models", "src", "static", "playground.py", "local_playground.py",
@@ -78,6 +78,9 @@ def prepare(runner, controller):
         if (version) lines.push('Provider-reported model: ' + version);
       } else if (actual === 'claude-fable-5-2' || requested === 'claude-fable-5-2') {""")
         replace_once(ui, "const providerNames = {codex:", "const providerNames = {gemini_er2:'Google Gemini Developer API',codex:")
+        replace_once(ui, "    $('apiKey').required = keyed && !$('providerFields').hidden && !saved;",
+                     "    const needsKey = configuredProviders[$('provider').value]?.needs_key ?? (keyed && !saved);\n"
+                     "    $('apiKey').required = needsKey && !$('providerFields').hidden;")
         replace_once(ui, "  $('liveConversationMessages').before(sampleButton);",
                      "  $('er2ExampleActions').append(sampleButton);")
         replace_once(ui, "  sampleTitle.textContent = 'Sample conversation';",
@@ -97,6 +100,8 @@ def prepare(runner, controller):
                      "      heading.append(speakerLabel);\n      if (event.timestamp != null) heading.append(timestamp);")
         replace_once(root / "static/meeting.js", "hostedWorksLink.href = '/hosted_works/';",
                      "hostedWorksLink.href = 'https://playground.blupe.io/hosted_works/';")
+        replace_once(root / "static/meeting.js", "apiLink.href = 'https://blupe.io/docs/robot-api/';",
+                     "apiLink.href = 'https://github.com/andlyu/blupe-gemini-er2/blob/main/docs/API.md';")
         policy = root / "src/remote_yam/robocurve_policy.py"
         replace_once(policy, "message = 'Astra gave up: '", "message = 'Model gave up: '")
         replace_once(policy, "message = 'Astra reported done: '", "message = 'Model reported done: '")
