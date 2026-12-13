@@ -504,7 +504,9 @@ before any completion claim.
   record, queue/email notification and replay/history attribution; separate
   underlying model/checkpoint configuration):
 - Human join evidence (name/email collection or confirmation, prefilled defaults
-  and edits to both fields):
+  and edits to both fields): The deployed form exposes required, editable name
+  and email fields. A fresh browser session showed both blank. Confirmed-profile
+  prefilling and attribution still need a normal run.
 - Run context evidence (run ID, approach and runner identity; website attribution):
 - User-initiated test evidence (run ID, confirmed human runner, actual approach,
   separate execution mode; editable defaults and missing-name confirmation):
@@ -533,7 +535,10 @@ before any completion claim.
 - Just-completed replay URL / matching run reference / immediate availability
   and observed playback/seeking result:
 - Previous-run browser URL / selected prior run reference / replay link and
-  observed playback/seeking result:
+  observed playback/seeking result): The [public run library](https://gemini-er2.54.209.185.15.sslip.io/#past-runs)
+  played prior YAM-1 Dream-1 Beta recording `ep_946d5e25b0214550`.
+  [Playback evidence](ER2-VERIFICATION.md#public-run-form-and-replay-library).
+  No ER 2 run is currently listed.
 - Simulation review (corresponding run reference, website review link, what ran
   and its results, suitable replay/visualization/outputs, clear simulation label;
   or explicit not-applicable explanation if nothing executes in simulation): No simulation is offered or executed by this method. Offline contract tests use synthetic feedback and a transport spy.
@@ -552,5 +557,7 @@ before any completion claim.
   / `B_home`, queue/GPU overlap `O_run`, excluded union, adjusted calculations and
   exception outcome if applicable (otherwise "none"):
 - Timed screen recording / matching physical run evidence and clock correlation:
-- Remaining gaps:
+- Remaining gaps: The physical ER 2 block-into-box run, model and runner
+  attribution, motion timing, and matching replay still need verification.
+  YAM-1 was connected and waiting for operator readiness at the latest check.
 

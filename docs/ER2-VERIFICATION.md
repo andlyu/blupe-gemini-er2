@@ -38,6 +38,21 @@ idle and the queue was empty. Public status changed to connected with a fresh
 hardware observation. Local status was controller disabled, hardware unopened,
 and automatic queue admission paused. The bridge restore issued no motion.
 
+### Public run form and replay library
+
+On December 12, 2026, the deployed run form showed editable, required name and
+email fields. Both were blank in the fresh browser session. The public library
+returned 12 YAM-1 runs and zero runs under the Gemini Robotics ER 2 filter.
+Selecting the prior Dream-1 Beta recording `ep_946d5e25b0214550` in the
+[run library](https://gemini-er2.54.209.185.15.sslip.io/#past-runs) displayed
+inline processing status and then played the retained video. Playback advanced
+from 3.4 to 11.5 seconds with no media error. This verifies playback for an
+existing YAM-1 recording. An ER 2 recording and its replay remain pending.
+
+The BluPe queue reported YAM-1 connected with no active or queued runs.
+The station returned `mode=DISABLED`, `queue_ready=false`, `homed=false`
+and `settled=false`. The website displayed “Waiting for operator readiness.”
+
 ## Offline release gate
 
 Run `./preflight.sh` after `tools/prepare.py`. GitHub Actions runs the gate
