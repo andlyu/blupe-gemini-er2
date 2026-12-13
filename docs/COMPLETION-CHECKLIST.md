@@ -488,7 +488,9 @@ before any completion claim.
   compatibility checks, official sources/check date, run references, requested
   versus actually resolved identifiers, unresolved aliases and website evidence): [Google orchestration documentation](https://ai.google.dev/gemini-api/docs/generate-content/robotics-orchestration), reviewed December 12, 2026. Google live probe confirmed standard ER 2 and signed function-call round trip. [Provider and offline evidence](ER2-VERIFICATION.md).
 - Final verification (reviewer/date, tested website URL and deployed revision,
-  physical run reference):
+  physical run reference): Codex verified the public example release and run
+  setup on December 13, 2026. Physical verification remains pending.
+  [Hosted browser evidence](ER2-VERIFICATION.md#task-examples).
 - Final checklist review (evidence for every item, replay links/timings, unmet
   items and explicit exceptions):
 - Command-contract evidence (advertised primitives/arms, units/frames/ranges,
@@ -518,7 +520,7 @@ before any completion claim.
   before loading/running, completed stages and matching lifecycle evidence):
 - Failure/stall status and available recovery evidence:
 - Website URL: [Public ER 2 playground](https://gemini-er2.54.209.185.15.sslip.io/).
-- Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). Deployed source [`46e0316`](https://github.com/andlyu/blupe-gemini-er2/commit/46e031674f28d2bddd3a6d2ad5e6c0414fe23544).
+- Website source repository URL / deployed revision: [andlyu/blupe-gemini-er2](https://github.com/andlyu/blupe-gemini-er2). Deployed source [`c1a4255`](https://github.com/andlyu/blupe-gemini-er2/commit/c1a42557960fcfd0a356d1d52ee062b48d3ba47f).
 - Public-default evidence (logged-out access checks and links for website,
   repository, runs/results, live demos, recordings, replay/history, simulation
   outputs and supporting demo evidence; explain any artifact type not produced): Public source and [logged-out homepage](https://gemini-er2.54.209.185.15.sslip.io/) verified. A representative physical run, its motion timing and replays are pending.
@@ -559,5 +561,6 @@ before any completion claim.
 - Timed screen recording / matching physical run evidence and clock correlation:
 - Remaining gaps: The physical ER 2 block-into-box run, model and runner
   attribution, motion timing, and matching replay still need verification.
-  YAM-1 was connected and waiting for operator readiness at the latest check.
+  YAM-1 was connected and settled with the station stopped and queue admission
+  paused at the latest check.
 

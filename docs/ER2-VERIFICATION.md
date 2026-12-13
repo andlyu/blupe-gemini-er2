@@ -23,7 +23,7 @@ in local test context. This probe sent no email, camera footage, or commands.
 
 ## Deployed playground
 
-The [public YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/) is running source
+The initial deployment of the [public YAM-1 playground](https://gemini-er2.54.209.185.15.sslip.io/) used source
 [`46e0316`](https://github.com/andlyu/blupe-gemini-er2/commit/46e031674f28d2bddd3a6d2ad5e6c0414fe23544).
 Logged-out HTTPS homepage and health returned 200. The robot catalog reported
 YAM-1 connected, the anonymous browser session reported live mode, and the
@@ -61,11 +61,19 @@ is active. The eight-turn Gemini block-to-box walkthrough opened from the task
 form and from `?preview=conversation`. Interacting with the examples sent no
 run or steering request. The offline gate passed all 109 cases.
 
-A separate public check returned live mode and `needs_key: true`. YAM-1 was
-connected and settled, with `mode=STOPPED`, `queue_ready=false` and
-`homed=false`. The Gemini Robotics ER 2 replay filter returned zero runs.
-The walkthrough illustrates an example. Physical task acceptance and a
-matching replay are pending.
+The [example release](https://github.com/andlyu/blupe-gemini-er2/commit/c1a42557960fcfd0a356d1d52ee062b48d3ba47f)
+passed the [release workflow](https://github.com/andlyu/blupe-gemini-er2/actions/runs/49117519214).
+The deployment host verified the GitHub artifact SHA-256 and image revision
+before switching the existing public service. A fresh Chromium check passed in
+3.21 seconds over public HTTPS. The live form opened the Gemini Developer API
+key prompt and the required editable name and email dialog. Both presets and
+the eight-turn walkthrough worked, including the direct preview link. The
+browser submitted no run or steering request and sent no credentials.
+
+YAM-1 was connected and settled, with `mode=STOPPED`, `queue_ready=false`
+and `homed=false`. The queue was empty and the Gemini Robotics ER 2 replay
+filter returned zero runs. The walkthrough is illustrative. Physical task
+acceptance and a matching replay are pending.
 
 ## Offline release gate
 
