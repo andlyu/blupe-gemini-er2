@@ -14,6 +14,7 @@ window.yamApplication = {
     $('email').required = true;
     $('emailRunVideo').checked = false;
     document.querySelector('.runVideoEmailSetting').hidden = true;
+    if (session.read_only) $('simulationNotice').textContent = 'Read-only preview · robot runs are disabled';
     document.title = 'BluPe · Gemini Robotics ER 2';
   },
 

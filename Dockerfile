@@ -1,5 +1,5 @@
 FROM python:3.14-slim AS base
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MUJOCO_GL=disable
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git libgl1 libegl1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt requirements-dev.txt ./
